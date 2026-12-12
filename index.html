@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>EBUBET | VIP Arcade</title>
+<style>
+:root{--bg:#06101f;--panel:#0c1b30;--panel2:#10243d;--silver:#d9e4f2;--muted:#8ea2bd;--blue:#4da3ff;--cyan:#77d7ff;--line:rgba(164,195,231,.19);--gold:#d8e2ee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b4168 0%,#0a1a2e 38%,#040a13 100%);color:#edf5ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background-image:linear-gradient(rgba(115,177,235,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(115,177,235,.09) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+body:after{content:"";position:fixed;inset:auto -15% -35% -15%;height:60vh;pointer-events:none;background:radial-gradient(ellipse,#1679c52a 0%,transparent 68%);filter:blur(28px)}
+::selection{background:#69c6ff;color:#061426}
+.led{position:fixed;z-index:5;pointer-events:none;inset:8px;border:1px solid rgba(111,190,255,.55);border-radius:18px;box-shadow:0 0 18px #278ee877,0 0 42px #278ee822,inset 0 0 18px #278ee844;animation:ledPulse 3s ease-in-out infinite}
+@keyframes ledPulse{0%,100%{box-shadow:0 0 14px #278ee855,0 0 32px #278ee822,inset 0 0 12px #278ee833}50%{box-shadow:0 0 25px #55baffaa,0 0 55px #278ee844,inset 0 0 22px #278ee866}}
+.led:after{content:"";position:absolute;inset:-4px;border:1px solid rgba(194,222,255,.12);border-radius:21px}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(22px,5vw,70px);border-bottom:1px solid var(--line);background:#071426b8;backdrop-filter:blur(12px)}
+.brand{font-weight:1000;letter-spacing:.22em;font-size:25px;color:#f5faff;text-shadow:0 0 8px #b9e2ff,0 0 24px #66baffaa,0 0 45px #328bd977}.brand span{color:#79caff}
+.phone{box-shadow:0 0 18px #398ed644,inset 0 0 18px #6ebdff12;border-color:#9bd5ff88}
+.phone{border:1px solid #8abce866;background:linear-gradient(145deg,#17304c,#09182b);color:#dcecff;padding:10px 14px;border-radius:12px;font-size:13px;letter-spacing:.08em;box-shadow:0 0 18px #398ed622}
+main{position:relative;z-index:1;width:min(1060px,92%);margin:0 auto;padding:34px 0 70px}
+.screen{display:none;animation:appear .35s ease}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.welcome{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.emblem{width:94px;height:94px;border-radius:26px;border:1px solid #8cc9ff77;background:linear-gradient(145deg,#183a5d,#08182b);display:grid;place-items:center;font-size:36px;color:#bfe3ff;box-shadow:0 0 35px #369df744,inset 0 0 20px #a6d7ff18;margin-bottom:24px}
+h1{font-size:clamp(36px,8vw,68px);line-height:1.04;margin:0 0 15px;letter-spacing:.085em;font-weight:1000;text-shadow:0 8px 35px #4baeff33}.shine{background:linear-gradient(100deg,#ffffff 0%,#b9e4ff 22%,#69baff 48%,#f5fbff 70%,#82c7ff 100%);background-size:220% auto;background-clip:text;color:transparent;animation:shineMove 5s linear infinite}
+@keyframes shineMove{to{background-position:220% center}}
+.eyebrow{font-size:12px;letter-spacing:.25em;color:#8bd2ff;font-weight:950;text-shadow:0 0 14px #48adff88}
+.sub{color:var(--muted);max-width:560px;line-height:1.65;margin:0 0 28px}
+button{font:inherit;cursor:pointer;border:1px solid #e4f4ff;color:#061426;font-weight:950;letter-spacing:.07em;border-radius:12px;padding:14px 22px;background:linear-gradient(135deg,#ffffff 0%,#b9e2ff 35%,#69b5f4 100%);box-shadow:0 8px 25px #4d9fe555,0 0 18px #76c8ff33;transition:.2s;text-shadow:0 1px #ffffff66}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active{transform:scale(.98)}button.secondary{background:linear-gradient(135deg,#193957,#10243a);color:#d9ebff;border:1px solid #83bff455;box-shadow:none}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:25px}
+h2{font-size:clamp(27px,4.5vw,40px);margin:0 0 7px;letter-spacing:.025em;color:#f1f8ff;text-shadow:0 0 20px #65baff44}.eyebrow{font-size:11px;letter-spacing:.2em;color:#79bfff;font-weight:800}
+.score{background:linear-gradient(145deg,#142b46,#09182b);border:1px solid #8bbce744;padding:11px 16px;border-radius:13px;color:#b8d9fa;font-size:13px}.score b{font-size:19px;color:#fff;margin-left:7px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.game-card{position:relative;overflow:hidden;text-align:left;padding:25px;min-height:185px;border:1px solid #78bfff55;border-radius:19px;background:linear-gradient(145deg,#193b5ddd 0%,#0d2038f5 58%,#081426 100%);color:#f2f8ff;box-shadow:0 14px 36px #0006, inset 0 1px #d8efff18;cursor:pointer;transition:.25s}
+.game-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#9bd7ff12 48%,transparent 75%);transform:translateX(-120%);transition:transform .65s}
+.game-card:hover:before{transform:translateX(120%)}
+.game-card:hover{border-color:#70baff88;transform:translateY(-3px);box-shadow:0 15px 35px #2d8bd322}
+.game-icon{font-size:30px;margin-bottom:17px;display:block}.game-card strong{display:block;font-size:21px;margin-bottom:8px;letter-spacing:.035em;color:#f5faff;text-shadow:0 0 15px #73bfff44}.game-card small{color:#b6cce3;line-height:1.55;font-size:13px}
+.game-icon{font-size:34px;filter:drop-shadow(0 0 10px #74c5ff77)}.game-card:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;right:-55px;top:-60px;background:#58b4ff12;filter:blur(2px)}
+.panel{border:1px solid #82c7ff55;border-radius:21px;padding:clamp(18px,4vw,30px);background:linear-gradient(145deg,#173656ee,#0b1c31f7 62%,#071323);box-shadow:0 18px 48px #0007,0 0 28px #318fd51c,inset 0 1px #d5edff20}
+.panel h3{margin:0 0 8px;font-size:23px}.hint{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.center{justify-content:center}
+input[type=number]{width:125px;padding:12px;border-radius:10px;background:#071426;border:1px solid #8bbce755;color:white;font-size:16px}
+.result{min-height:36px;margin-top:17px;color:#bfe2ff;font-weight:700;text-align:center}
+.big-number{font-size:clamp(42px,9vw,76px);font-weight:900;color:#d9edff;text-shadow:0 0 25px #53aaff66;text-align:center;margin:18px}
+.altitude{height:12px;background:#07101d;border-radius:20px;overflow:hidden;border:1px solid #31516e;margin:20px 0}.altitude span{display:block;height:100%;width:0;background:linear-gradient(90deg,#367ec1,#9fe1ff);transition:width .5s}
+.pitch{position:relative;max-width:620px;margin:18px auto 0;padding:25px 12px 18px;border-radius:16px;border:2px solid #7dbb8b;background:repeating-linear-gradient(0deg,#1a603e,#1a603e 36px,#1d6843 36px,#1d6843 72px);box-shadow:inset 0 0 25px #001b0d88}
+.goal{height:110px;width:min(300px,90%);margin:0 auto 15px;border:5px solid #e9f4ff;border-bottom:0;position:relative;background:#ffffff12}
+.keeper{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:35px;transition:left .3s}
+.shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:390px;margin:auto}
+.shot-grid button{padding:12px 4px;font-size:13px}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px auto;max-width:600px}
+.box-tile{aspect-ratio:1;border-radius:12px;border:1px solid #9dcfff55;background:linear-gradient(145deg,#23476a,#10253d);color:#dff1ff;font-size:22px;font-weight:900;box-shadow:inset 0 0 15px #8acbff12}
+.box-tile.open{background:linear-gradient(145deg,#1c5d4b,#10392f);color:#d5ffe9}.box-tile.bomb{background:linear-gradient(145deg,#653b49,#351b2b);color:#ffe3e8}
+.number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px;margin:22px auto}
+.number-grid button{padding:18px 4px;font-size:20px}
+.back{margin-top:22px}
+footer{text-align:center;color:#607893;font-size:11px;letter-spacing:.08em;margin-top:35px}
+@media(max-width:620px){header{padding:18px 22px}.games{grid-template-columns:1fr}.game-card{min-height:145px}.boxes{gap:7px}.box-tile{font-size:18px;padding:0}.number-grid{gap:7px}.number-grid button{padding:14px 3px}}
+</style>
+</head>
+<body>
+<div class="led"></div>
+<header><div class="brand">EBU<span>BET</span></div><div class="phone">▣ &nbsp; EBUBET</div></header>
+<main>
+<section id="welcome" class="screen active">
+ <div class="welcome"><div class="emblem">✦</div><div class="eyebrow">✦ &nbsp; PREMIUM VIP ARCADE EXPERIENCE &nbsp; ✦</div><h1 class="shine">EBUBET'E<br>HOŞ GELDİNİZ</h1><p class="sub">Işıltılı lacivert atmosfer, gümüş dokunuşlar ve heyecan dolu mini oyunlar…<br><b style="color:#d8edff">Sahne senin. Oyuna hazır mısın?</b></p><button onclick="showScreen('menu')">✦ &nbsp; ŞİMDİ OYUNA GİR &nbsp; →</button></div>
+</section>
+<section id="menu" class="screen">
+ <div class="topline"><div><div class="eyebrow">OYUN MERKEZİ</div><h2>Oyununu seç</h2></div><div class="score">PUANIN <b id="score">5000</b></div></div>
+ <div class="games">
+  <div class="game-card" onclick="openGame('zeppelin')"><span class="game-icon">🚀</span><strong>Zeplin</strong><small>Yüksekliği tahmin et, doğru tahminle puan kazan.</small></div>
+  <div class="game-card" onclick="openGame('penalty')"><span class="game-icon">⚽</span><strong>Penaltı</strong><small>Kalecinin hamlesini aş ve köşelere şut çek.</small></div>
+  <div class="game-card" onclick="openGame('boxes')"><span class="game-icon">🌿</span><strong>15 Kutulu Bomba</strong><small>Güvenli kutuları bul. Her seçim küçük bir sürpriz.</small></div>
+  <div class="game-card" onclick="openGame('number')"><span class="game-icon">🔢</span><strong>Sayı Tutma</strong><small>0 ile 10 arasındaki gizli sayıyı tahmin et.</small></div>
+ </div>
+</section>
+<section id="zeppelin" class="screen">
+ <div class="topline"><div><div class="eyebrow">OYUN 01</div><h2>🚀 Zeplin</h2></div><div class="score">PUAN <b class="scoreValue">5000</b></div></div>
+ <div class="panel"><h3>Zeplin kaç X'e ulaşacak?</h3><p class="hint">0 ile 10 arasında bir hedef seç. Doğru tahmin edersen hedef seviyeye göre puan kazanırsın. Oynamak için puan harcanmaz.</p>
+ <div class="row center"><label for="zguess">Tahminin:</label><input id="zguess" type="number" min="0" max="10" step=".5" value="5"><button onclick="playZeppelin()">UÇUŞU BAŞLAT</button></div>
+ <div class="big-number" id="zdisplay">0.0x</div><div class="altitude"><span id="zbar"></span></div><div class="result" id="zresult"></div></div><button class="secondary back" onclick="showScreen('menu')">← OYUNLARA DÖN</button>
+</section>
+<section id="penalty" class="screen">
+ <div class="topline"><div><div class="eyebrow">OYUN 02</div><h2>⚽ Penaltı</h2></div><div class="score">PUAN <b class="scoreValue">5000</b></div></div>
+ <div class="panel"><h3>Şutunu seç!</h3><p class="hint">Kalecinin hamlesini takip et ve topu boş köşeye gönder. Gol olursa puanına 200 eklenir.</p>
+ <div class="pitch"><div class="goal"><div class="keeper" id="keeper">🧤</div></div><div class="shot-grid"><button onclick="shoot('Sol üst')">Sol üst</button><button onclick="shoot('Orta üst')">Orta üst</button><button onclick="shoot('Sağ üst')">Sağ üst</button><button onclick="shoot('Sol alt')">Sol alt</button><button onclick="shoot('Orta')">Orta</button><button onclick="shoot('Sağ alt')">Sağ alt</button></div></div><div class="result" id="presult">Bir köşe seç ve şutunu çek.</div></div><button class="secondary back" onclick="showScreen('menu')">← OYUNLARA DÖN</button>
+</section>
+<section id="boxes" class="screen">
+ <div class="topline"><div><div class="eyebrow">OYUN 03</div><h2>🌿 15 Kutulu Bomba</h2></div><div class="score">PUAN <b class="scoreValue">5000</b></div></div>
+ <div class="panel"><h3>Güvenli kutuları keşfet</h3><p class="hint">15 kutudan 5'i bomba simgesi taşır. Her kutuyu yalnızca bir kez açabilirsin. Güvenli kutu bulduğunda 100 puan kazanırsın; bu oyunda puan kaybı yoktur.</p>
+ <div class="boxes" id="boxesGrid"></div><div class="result" id="bresult">Bir kutu seçerek başla.</div><div class="row center"><button class="secondary" onclick="resetBoxes()">YENİ TUR</button></div></div><button class="secondary back" onclick="showScreen('menu')">← OYUNLARA DÖN</button>
+</section>
+<section id="number" class="screen">
+ <div class="topline"><div><div class="eyebrow">OYUN 04</div><h2>🔢 Sayı Tutma</h2></div><div class="score">PUAN <b class="scoreValue">5000</b></div></div>
+ <div class="panel"><h3>Aklımdaki sayıyı bulabilir misin?</h3><p class="hint">Bilgisayar 0 ile 10 arasında bir sayı tuttu. Doğru tahmin edersen 200 puan kazanırsın.</p><div class="number-grid" id="numberGrid"></div><div class="result" id="nresult">Bir sayı seç!</div><div class="row center"><button class="secondary" onclick="newNumber()">YENİ SAYI TUT</button></div></div><button class="secondary back" onclick="showScreen('menu')">← OYUNLARA DÖN</button>
+</section>
+<footer>EBUBET • VIP ARCADE • EĞLENCE AMAÇLI ÜCRETSİZ PUAN SİSTEMİ</footer>
+</main>
+<script>
+let points=5000, targetNumber=0, bombs=[], opened=0, zeppelinBusy=false;
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function openGame(id){showScreen(id);if(id==='boxes')resetBoxes();if(id==='number')newNumber();}
+function updateScore(){document.getElementById('score').textContent=points;document.querySelectorAll('.scoreValue').forEach(e=>e.textContent=points);}
+function award(n){points+=n;updateScore();}
+function playZeppelin(){if(zeppelinBusy)return;let guess=Number(document.getElementById('zguess').value);if(!Number.isFinite(guess)||guess<0||guess>10||guess%0.5!==0){document.getElementById('zresult').textContent='0 ile 10 arasında, 0.5 adımlı bir tahmin gir.';return;}zeppelinBusy=true;let target=Math.round(Math.random()*20)/2,step=0,display=document.getElementById('zdisplay'),bar=document.getElementById('zbar'),result=document.getElementById('zresult');result.textContent='Zeplin yükseliyor...';let timer=setInterval(()=>{step=Math.min(step+.5,target);display.textContent=step.toFixed(1)+'x';bar.style.width=(step*10)+'%';if(step>=target){clearInterval(timer);if(guess===target){let earned=Math.round(200+target*50);award(earned);result.textContent='Harika! Tam isabet. +'+earned+' puan kazandın.';}else{result.textContent='Zeplin '+target.toFixed(1)+'x seviyesinde durdu. Bir sonraki turda tekrar dene!';}zeppelinBusy=false;}},110);}
+function shoot(choice){let keeper=document.getElementById('keeper'),result=document.getElementById('presult');let dirs=['Sol üst','Orta üst','Sağ üst','Sol alt','Orta','Sağ alt'];let save=dirs[Math.floor(Math.random()*dirs.length)];keeper.style.left=save.includes('Sol')?'23%':save.includes('Sağ')?'77%':'50%';result.textContent='Kaleci hamle yapıyor...';setTimeout(()=>{if(choice!==save){award(200);result.textContent='GOOOL! '+choice+' köşesine harika şut! +200 puan.';}else{result.textContent='Kaleci kurtardı! Başka köşeyi dene.';}keeper.style.left='50%';},550);}
+function resetBoxes(){bombs=[];while(bombs.length<5){let n=Math.floor(Math.random()*15);if(!bombs.includes(n))bombs.push(n);}opened=0;let grid=document.getElementById('boxesGrid');grid.innerHTML='';for(let i=0;i<15;i++){let b=document.createElement('button');b.className='box-tile';b.textContent='?';b.setAttribute('aria-label','Kutu '+(i+1));b.onclick=()=>openBox(i,b);grid.appendChild(b);}document.getElementById('bresult').textContent='Bir kutu seçerek başla.';}
+function openBox(i,el){if(el.classList.contains('open')||el.classList.contains('bomb'))return;el.disabled=true;el.textContent='…';document.getElementById('bresult').textContent='Kutu açılıyor...';setTimeout(()=>{opened++;if(bombs.includes(i)){el.classList.add('bomb');el.textContent='💣';document.getElementById('bresult').textContent='Bomba çıktı! Bu tur bitti; puanın korunuyor.';document.querySelectorAll('.box-tile').forEach(x=>x.disabled=true);}else{el.classList.add('open');el.textContent='✓';award(100);document.getElementById('bresult').textContent='Güvenli kutu! +100 puan kazandın.';if(opened===15)document.getElementById('bresult').textContent='Tüm kutuları açtın! Harika tur!';}},1020);}
+function newNumber(){targetNumber=Math.floor(Math.random()*11);let grid=document.getElementById('numberGrid');grid.innerHTML='';for(let i=0;i<=10;i++){let b=document.createElement('button');b.textContent=i;b.onclick=()=>guessNumber(i);grid.appendChild(b);}document.getElementById('nresult').textContent='Bir sayı seç!';}
+function guessNumber(n){let result=document.getElementById('nresult');document.querySelectorAll('#numberGrid button').forEach(b=>b.disabled=true);if(n===targetNumber){award(200);result.textContent='Bildin! Sayı '+targetNumber+' idi. +200 puan!';}else{result.textContent='Bu kez olmadı. Tutulan sayı '+targetNumber+' idi. Puanın korundu!';}}
+updateScore();
+</script>
+</body>
+</html>
